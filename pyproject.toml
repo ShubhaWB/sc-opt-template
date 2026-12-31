@@ -1,7 +1,7 @@
 [project]
 name = "sc-opt-template"
 version = "0.1.0"
-description = "Add your description here"
+description = "Reusable template for supply-chain optimization projects"
 readme = "README.md"
 authors = [
     { name = "ShubhaWB", email = "62639892+ShubhaWB@users.noreply.github.com" }
@@ -24,3 +24,24 @@ dev = [
     "pytest-cov>=7.1.0",
     "ruff>=0.17.8",
 ]
+
+
+[tool.ruff]
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.mypy]
+strict = true
+python_version = "3.12"
+files = ["src", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers --strict-config --cov=sc_opt_template --cov-report=term-missing"
+xfail_strict = true
+filterwarnings = ["error"]
